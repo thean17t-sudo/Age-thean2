@@ -1,0 +1,6 @@
+{
+  "name": "កម្មវិធីចាប់មេរោគ THEAN",
+  "description": "កម្មវិធីប្រើនៅលើកុំព្យូទ័រ សម្រាប់ស្កេន មើលម៉ូដែលទូរសព្ទ និងលុបកម្មវិធីមេរោគចេញពីទូរសព្ទតាម USB Debugging។",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
