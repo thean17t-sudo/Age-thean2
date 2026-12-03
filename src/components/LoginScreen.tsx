@@ -363,6 +363,50 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
             </div>
           </section>
         </div>
+
+        {/* 3-Step Troubleshooting Guide directly accessible before login */}
+        <section className="mt-8 rounded-xl border border-slate-200 bg-white p-8">
+          <div className="border-b border-slate-100 pb-4">
+            <h2 className="text-lg font-bold text-slate-900">
+              ជំហានដោះស្រាយបញ្ហាក្នុងការចូលប្រើ ឬកុំព្យូទ័រមិនស្គាល់ទូរសព្ទ
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+              ប្រសិនបើអ្នកកំពុងជួបបញ្ហាក្នុងការចូលប្រើ ឬកុំព្យូទ័រមិនស្គាល់ទូរសព្ទ សូមអនុវត្តតាមជំហានខាងក្រោម៖
+            </p>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-lg border border-slate-200 bg-slate-50/50 p-5">
+              <div className="text-xs font-semibold text-blue-700">១. ពិនិត្យគណនី Gmail និងព័ត៌មានចូលប្រើ</div>
+              <p className="mt-2 text-xs leading-relaxed text-slate-700">
+                បើកកម្មវិធីរុករក (Browser) ឬកម្មវិធីអ៊ីមែលនៅលើកុំព្យូទ័រ ហើយពិនិត្យមើលថាមានគណនី Gmail ត្រូវបាន Login រួចរាល់។ បញ្ចូលឈ្មោះចុះឈ្មោះ និងលេខកូដឱ្យបានត្រឹមត្រូវតាមអក្សរធំ-តូច។
+              </p>
+              <div className="mt-3 text-xs font-medium text-emerald-700">
+                Verification: ចូលទៅដល់ផ្ទាំងមុខងារចម្បងដោយមិនលោតសារបដិសេធគណនី។
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-slate-200 bg-slate-50/50 p-5">
+              <div className="text-xs font-semibold text-slate-800">២. បើកមុខងារ USB Debugging លើទូរសព្ទ</div>
+              <p className="mt-2 text-xs leading-relaxed text-slate-700">
+                ចូល Settings &gt; About phone រួចចុចលើ Build number ៧ដងជាប់គ្នាដើម្បីបើក Developer options។ បន្ទាប់មកចូល Developer options ហើយបើក USB debugging។
+              </p>
+              <div className="mt-3 text-xs font-medium text-slate-800">
+                Verification: ពេលដោតខ្សែ USB ទូរសព្ទបង្ហាញ “Allow USB debugging?” ហើយចុច Allow។
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-slate-200 bg-slate-50/50 p-5">
+              <div className="text-xs font-semibold text-slate-800">៣. ភ្ជាប់ខ្សែ USB និងពិនិត្យ Driver</div>
+              <p className="mt-2 text-xs leading-relaxed text-slate-700">
+                ដោតខ្សែ USB ដែលមានគុណភាពល្អ (ផ្ទេរទិន្នន័យបាន) ភ្ជាប់ទូរសព្ទទៅកុំព្យូទ័រ។ បើមិនស្គាល់ សូមប្តូររន្ធ USB ឬដំឡើង ADB/USB Driver សម្រាប់ម៉ូដែលទូរសព្ទនោះ។
+              </p>
+              <div className="mt-3 text-xs font-medium text-slate-800">
+                Verification: កម្មវិធីអាចអាន និងបង្ហាញឈ្មោះម៉ូដែលទូរសព្ទ (Check Phone Model)។
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );

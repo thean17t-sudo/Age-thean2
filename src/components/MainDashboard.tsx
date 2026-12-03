@@ -390,6 +390,70 @@ export function MainDashboard({ session, onLogout }: MainDashboardProps) {
 
         {/* Main Viewport */}
         <main className="flex-1 min-w-0 space-y-6">
+          {/* 3 Primary PC Tool Modules */}
+          <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('scanner');
+                if (device && apps.length > 0 && !isScanning) {
+                  handleStartScan();
+                }
+              }}
+              className={`flex items-center gap-3.5 rounded-xl border p-4 text-left transition-colors ${
+                activeTab === 'scanner'
+                  ? 'border-blue-600 bg-white'
+                  : 'border-slate-200 bg-white hover:border-slate-300'
+              }`}
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-blue-700">
+                <ShieldAlert className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-slate-900 truncate">ស្វែងរកកម្មវិធីមេរោគ</div>
+                <div className="mt-0.5 text-xs text-slate-500 truncate">ចាប់តែកម្មវិធីមេរោគទេ</div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('scanner')}
+              className="flex items-center gap-3.5 rounded-xl border border-slate-200 bg-white p-4 text-left transition-colors hover:border-slate-300"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-red-700">
+                <AlertCircle className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-slate-900 truncate">លុបកម្មវិធីមេរោគក្នុងទូរសព្ទ</div>
+                <div className="mt-0.5 text-xs text-slate-500 truncate tabular-nums">
+                  {hasScanned
+                    ? `រកឃើញ ${apps.filter((a) => a.severity !== 'safe' && !a.removed).length} មេរោគ`
+                    : 'រង់ចាំការស្កេន'}
+                </div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('model')}
+              className={`flex items-center gap-3.5 rounded-xl border p-4 text-left transition-colors ${
+                activeTab === 'model'
+                  ? 'border-blue-600 bg-white'
+                  : 'border-slate-200 bg-white hover:border-slate-300'
+              }`}
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-emerald-700">
+                <Smartphone className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-slate-900 truncate">មើលម៉ូដែល Phone</div>
+                <div className="mt-0.5 text-xs text-slate-500 truncate">
+                  {device ? device.model : 'មិនទាន់ស្គាល់ទូរសព្ទ'}
+                </div>
+              </div>
+            </button>
+          </section>
+
           {usbNotice && (
             <div
               role="status"
